@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+dist/
+build/
+target/
+*.log
+
+# Environment and secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local data
+*.sqlite
+*.db
