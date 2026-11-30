@@ -105,7 +105,7 @@ export function PlacementTest({ onDone }: { onDone: () => void }) {
         <img
           src="/assets/sine/sine-celebrando.webp"
           alt="Sine celebrando tu resultado"
-          className="h-44 w-full rounded-xl object-contain bg-surface-2"
+          className="block mx-auto h-48 w-auto rounded-xl"
         />
         <h1 className="mt-4 text-2xl font-bold">
           Tu nivel es {assigned}
@@ -181,7 +181,7 @@ export function PlacementTest({ onDone }: { onDone: () => void }) {
       <img
         src="/assets/sine/sine-waving.webp"
         alt="Sine saludando en su salón de clases"
-        className="h-32 w-full rounded-xl object-contain bg-surface-2"
+        className="block mx-auto h-48 w-auto rounded-xl"
       />
       <div className="mt-4 flex items-baseline justify-between gap-3">
         <h1 className="text-2xl font-bold">Prueba de nivel</h1>

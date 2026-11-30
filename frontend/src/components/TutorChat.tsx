@@ -72,7 +72,7 @@ export function TutorChat() {
           <img
             src="/assets/sine/sine-escuchando.webp"
             alt="Sine escuchando, listo para ayudarte"
-            className="h-20 w-20 rounded-full object-contain bg-surface-2"
+            className="h-20 w-20 rounded-full object-cover"
           />
           <div>
             <h1 className="text-2xl font-bold">Tutor IA · Sine</h1>

@@ -160,7 +160,7 @@ export function App() {
               <img
                 src="/assets/sine/sine-waving.webp"
                 alt="Sine saludando con una aleta en alto en su salón de clases"
-                className="h-44 w-full rounded-xl object-contain bg-surface-2"
+                className="block mx-auto h-48 w-auto rounded-xl"
               />
               <h1 className="text-2xl font-bold">Hola, soy Sine, tu tutor</h1>
               <p className="text-muted">
@@ -287,7 +287,7 @@ export function App() {
               <img
                 src="/assets/sine/sine-escuchando.webp"
                 alt="Sine escuchando, listo para ayudarte"
-                className="h-28 w-full rounded-xl object-contain bg-surface-2"
+                className="block mx-auto h-48 w-auto rounded-xl"
               />
               <h2 className="text-lg font-bold">Tutor IA · Sine</h2>
               <p className="text-muted">

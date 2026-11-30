@@ -8,7 +8,7 @@ export function SineAvatar({ size = 40 }: { size?: number }) {
       alt="Sine, el tutor de Learn English"
       width={size}
       height={size}
-      className="rounded-full object-contain bg-surface-2"
+      className="rounded-full object-cover"
       style={{ width: size, height: size }}
     />
   );
