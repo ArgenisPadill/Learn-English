@@ -119,7 +119,7 @@ export function PracticeView({
         <img
           src="/assets/sine/sine-waving.webp"
           alt="Sine saludando en su salón de clases"
-          className="h-44 w-full rounded-xl object-cover"
+          className="h-44 w-full rounded-xl object-contain bg-surface-2"
         />
         <h1 className="mt-4 text-2xl font-bold">Aún no hay nada que practicar</h1>
         <p className="mt-2 text-muted">
@@ -189,7 +189,7 @@ export function PracticeView({
               ? 'Sine celebrando tu resultado en la práctica'
               : 'Sine animándote a seguir practicando'
           }
-          className="h-44 w-full rounded-xl object-cover"
+          className="h-44 w-full rounded-xl object-contain bg-surface-2"
         />
         <h1 className="mt-4 text-2xl font-bold">
           {good ? '¡Buen repaso!' : 'Práctica terminada'}

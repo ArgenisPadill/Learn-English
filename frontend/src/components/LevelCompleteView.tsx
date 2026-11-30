@@ -51,7 +51,7 @@ export function LevelCompleteView({
         <img
           src="/assets/sine/sine-celebrando.webp"
           alt="Sine celebrando que completaste el nivel"
-          className="h-44 w-full rounded-xl object-cover"
+          className="h-44 w-full rounded-xl object-contain bg-surface-2"
         />
         <h1 className="mt-4 text-2xl font-bold">
           ¡Nivel {level} completado!

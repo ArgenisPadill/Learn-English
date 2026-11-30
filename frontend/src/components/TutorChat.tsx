@@ -71,8 +71,8 @@ export function TutorChat() {
         <div className="flex items-center gap-4">
           <img
             src="/assets/sine/sine-escuchando.webp"
-            alt="Sine escuchando, lista para ayudarte"
-            className="h-20 w-20 rounded-full object-cover"
+            alt="Sine escuchando, listo para ayudarte"
+            className="h-20 w-20 rounded-full object-contain bg-surface-2"
           />
           <div>
             <h1 className="text-2xl font-bold">Tutor IA · Sine</h1>

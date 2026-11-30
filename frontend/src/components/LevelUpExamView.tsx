@@ -136,7 +136,7 @@ export function LevelUpExamView({
               ? 'Sine celebrando que subiste de nivel'
               : 'Sine animándote a intentarlo de nuevo'
           }
-          className="h-44 w-full rounded-xl object-cover"
+          className="h-44 w-full rounded-xl object-contain bg-surface-2"
         />
         <h1 className="mt-4 text-2xl font-bold">
           {passed ? '¡Subiste de nivel!' : 'No pasó esta vez'}

@@ -160,9 +160,9 @@ export function App() {
               <img
                 src="/assets/sine/sine-waving.webp"
                 alt="Sine saludando con una aleta en alto en su salón de clases"
-                className="h-44 w-full rounded-xl object-cover"
+                className="h-44 w-full rounded-xl object-contain bg-surface-2"
               />
-              <h1 className="text-2xl font-bold">Hola, soy Sine, tu tutora</h1>
+              <h1 className="text-2xl font-bold">Hola, soy Sine, tu tutor</h1>
               <p className="text-muted">
                 Aprende inglés con lecciones, diccionario y práctica rápida.
               </p>
@@ -286,8 +286,8 @@ export function App() {
             <article className="card flex flex-col gap-2 p-5" aria-label="Tutor IA">
               <img
                 src="/assets/sine/sine-escuchando.webp"
-                alt="Sine escuchando, lista para ayudarte"
-                className="h-28 w-full rounded-xl object-cover"
+                alt="Sine escuchando, listo para ayudarte"
+                className="h-28 w-full rounded-xl object-contain bg-surface-2"
               />
               <h2 className="text-lg font-bold">Tutor IA · Sine</h2>
               <p className="text-muted">

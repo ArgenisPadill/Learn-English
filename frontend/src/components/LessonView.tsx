@@ -247,7 +247,7 @@ export function LessonView({
               ? 'Sine celebrando que dominaste la lección'
               : 'Sine animándote a repasar la lección'
           }
-          className="h-44 w-full rounded-xl object-cover"
+          className="h-44 w-full rounded-xl object-contain bg-surface-2"
         />
         <h1 className="mt-4 text-2xl font-bold">
           {mastered ? '¡Lección dominada!' : 'Lección terminada'}
@@ -460,7 +460,7 @@ export function LessonView({
         <img
           src="/assets/sine/sine-waving.webp"
           alt="Sine saludando en su salón de clases"
-          className="mt-4 h-40 w-full rounded-xl object-cover"
+          className="mt-4 h-40 w-full rounded-xl object-contain bg-surface-2"
         />
       </div>
 
