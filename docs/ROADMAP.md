@@ -10,7 +10,6 @@ Each level maps to a LinkedIn proficiency equivalent (Elementary → Professiona
 - Level 1 with 5 real lessons (alphabet and sounds, introducing yourself, greetings, numbers, days, work, basic phrases).
 - Dictionary with 20 words (English–Spanish, searchable, with audio).
 - Quick practice (10 questions from lessons already seen).
-- Word of the day.
 - Progress in localStorage.
 - Frontend TypeScript/React on Cloudflare Pages.
 - Backend Rust/Axum + MongoDB Atlas + Gemini API.
