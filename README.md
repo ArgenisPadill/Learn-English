@@ -35,6 +35,8 @@ Bento UI + soft Glassmorphism + Minimalist. Dark theme first, with a light theme
 - **Light (secondary)**: background warm white `#FAFAF9`, cards warm gray `#F5F5F4`, accent amber `#F59E0B`.
 - **60-30-10 rule**: 60% main color, 30% secondary, 10% accent.
 
+Visual proposal approved 29 November 2026: Sine (the penguin mascot) is the in-app tutor in several poses and scenarios; the palette follows her colors, with the charcoal + amber palette above still under review.
+
 ## Content model
 
 Hybrid: a curated fixed base (verified lessons in JSON files, fast and free) + AI-generated drafts. Nothing AI-generated is published without human review — the AI can invent slang or explain grammar wrong, so every generated lesson, quiz, or word of the day is reviewed and corrected first, then published as fixed content.
@@ -57,7 +59,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Status
 
-Phase 1 is in preparation (November 2026). There is no runnable code in this repository yet — the documentation is kept in sync with the project from day one, so the plan, architecture, and design live here before the first line of code.
+Phase 1 pilot approved; D0 complete on 29 November 2026 — all three accounts are ready: Gemini API key, MongoDB Atlas (project + active M0 cluster) and Cloudflare (Workers Free). The 4-week Phase 1 build started on 29 November 2026. There is no runnable code in this repository yet — the documentation is kept in sync with the project from day one, so the plan, architecture, and design live here before the first line of code.
 
 ## Getting started
 

@@ -3,7 +3,7 @@
 Levels: A1 Beginner → A2 Basic → B1 Intermediate → B2 Upper-intermediate.
 Each level maps to a LinkedIn proficiency equivalent (Elementary → Professional Working).
 
-## Phase 1 — In preparation (November 2026)
+## Phase 1 — Pilot approved, build started (November 2026)
 
 - Bento + Glass + Minimalist UI, dark/light theme switch.
 - Placement test A1–B2.
@@ -38,4 +38,4 @@ Each level maps to a LinkedIn proficiency equivalent (Elementary → Professiona
 
 ## Status
 
-Phase 1 is in preparation. This repository holds the documentation from day one; code lands here as each piece is built, after the security audit and test validation gate.
+Phase 1 pilot approved; D0 complete on 29 November 2026 — Gemini, MongoDB Atlas and Cloudflare accounts are ready. The 4-week Phase 1 build started on 29 November 2026. This repository holds the documentation from day one; code lands here as each piece is built, after the security audit and test validation gate.
