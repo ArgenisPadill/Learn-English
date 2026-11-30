@@ -142,12 +142,12 @@ export function PlacementTest({ onDone }: { onDone: () => void }) {
         </h2>
         {assigned === 'A1' ? (
           <p className="mt-1 text-muted">
-            Tu nivel es A1, así que ambas opciones empiezan en el Nivel 1.
+            Tu nivel es A1, así que ambas opciones empiezan en el nivel A1.
           </p>
         ) : (
           <p className="mt-1 text-muted">
             Si empiezas en tu nivel, el contenido se genera según ese nivel;
-            si empiezas desde el principio, arrancas en el Nivel 1 desde cero.
+            si empiezas desde el principio, arrancas en el nivel A1 desde cero.
           </p>
         )}
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -163,7 +163,7 @@ export function PlacementTest({ onDone }: { onDone: () => void }) {
             onClick={() => choose('beginning')}
             className="rounded-xl border border-line px-6 py-3 font-semibold hover:bg-surface-2"
           >
-            Empezar desde el principio (Nivel 1)
+            Empezar desde el principio (nivel A1)
           </button>
         </div>
       </section>

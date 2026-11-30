@@ -73,7 +73,7 @@ export function LessonsListView({
       <h1 className="text-2xl font-bold">Lecciones · Nivel {level}</h1>
       <p className="mt-1 text-muted">
         {level === 'A1'
-          ? 'Las 5 lecciones fijas del Nivel 1, en orden.'
+          ? 'Las 5 lecciones fijas del nivel A1, en orden.'
           : 'Tu lección 1 predeterminada de este nivel. Las siguientes se generan según tu avance.'}
       </p>
       <ul className="mt-4 flex flex-col gap-3">

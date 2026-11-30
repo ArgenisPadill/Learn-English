@@ -35,7 +35,7 @@ export type View =
   | 'dictionary'
   | 'practice';
 
-// Inicio + prueba de nivel (paso 2) + Nivel 1, Progreso y Tutor IA
+// Inicio + prueba de nivel (paso 2) + nivel A1, Progreso y Tutor IA
 // (paso 3) + diccionario (paso 4) + práctica rápida (paso 5). La prueba
 // es el punto de entrada (RF-01): si el usuario aún no la hizo, la app
 // abre en ella.
@@ -211,7 +211,7 @@ export function App() {
                   {progress.placement_result !== progress.level && (
                     <p className="text-muted">
                       Nivel diagnosticado: {progress.placement_result}.
-                      Estás estudiando desde el Nivel 1.
+                      Estás estudiando desde el nivel A1.
                     </p>
                   )}
                 </>
