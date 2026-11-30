@@ -1,0 +1,46 @@
+# .github/workflows/seed.yml — Sembrar el contenido de Learn English en Atlas
+# Disparador: manual (workflow_dispatch) desde la pestaña Actions.
+# Lo corre el Director en D4 (o cuando cambie el contenido fijo).
+# El secreto MONGODB_URI se define en Settings > Secrets and variables > Actions
+# (lo pone Argenis; nunca va en el repo ni en el chat).
+# La lista de acceso de Atlas debe permitir la IP del runner (0.0.0.0/0 en
+# Network Access; el backend en Render lo necesita igual).
+# El seed valida todo antes de escribir y falla sin escribir nada;
+# es idempotente (upsert por id, borra huérfanos y reporta).
+
+name: Sembrar contenido en Atlas
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-atlas
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Clonar el repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar el driver de MongoDB (seed)
+        working-directory: scripts
+        run: npm ci
+
+      - name: Validar el contenido (sin escribir nada)
+        run: node scripts/seed.mjs --dry-run
+
+      - name: Sembrar en Atlas
+        run: node scripts/seed.mjs --apply
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
