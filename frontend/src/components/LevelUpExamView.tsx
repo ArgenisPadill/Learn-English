@@ -11,6 +11,7 @@
 import { useEffect, useState } from 'react';
 import { fetchLevelUpExam, type LevelUpExamQuestion } from '../lib/lessons';
 import { ApiError } from '../lib/api';
+import { trackLevelUpExam } from '../lib/analytics';
 import { failLevelUp, passLevelUp, updateProgress } from '../lib/levelup';
 import type { Level } from '../lib/progress';
 
@@ -73,9 +74,11 @@ export function LevelUpExamView({
     if (percent >= 80) {
       updateProgress((progress) => passLevelUp(progress, level));
       setPassed(true);
+      trackLevelUpExam({ level, result: 'passed' });
     } else {
       updateProgress((progress) => failLevelUp(progress));
       setPassed(false);
+      trackLevelUpExam({ level, result: 'failed' });
     }
     onProgressChange();
     setPhase('result');

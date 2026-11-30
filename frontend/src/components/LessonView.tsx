@@ -20,7 +20,8 @@ import {
 } from '../lib/lessons';
 import { failedTopics } from '../lib/lessons';
 import { ApiError } from '../lib/api';
-import { bestScore, recordQuizResult, updateProgress } from '../lib/levelup';
+import { trackLessonCompleted, trackLessonStarted } from '../lib/analytics';
+import { bestScore, MASTERY_PERCENT, recordQuizResult, updateProgress } from '../lib/levelup';
 import { loadProgress, type Level } from '../lib/progress';
 import { speak } from '../lib/speech';
 import type { View } from '../App';
@@ -88,6 +89,7 @@ export function LessonView({
         setLesson(doc);
         setSource({ kind: 'id', id });
         setPhase('study');
+        trackLessonStarted({ level: doc.level, lesson_id: doc.id });
         // Siguiente lección fija del mismo nivel (por orden).
         fetchLessons(doc.level)
           .then((list) => {
@@ -132,6 +134,7 @@ export function LessonView({
     setResultScore(null);
     setResultFailed([]);
     setPhase('study');
+    trackLessonStarted({ level: doc.level, lesson_id: doc.id });
   };
 
   const requestNextGenerated = () => {
@@ -186,6 +189,15 @@ export function LessonView({
       recordQuizResult(progress, lesson.id, lesson.level, score, failed),
     );
     onProgressChange();
+    // `quiz_passed` = el MEJOR puntaje de la lección es ≥80% (umbral de
+    // dominio), no solo el de este intento: se lee tras guardar.
+    trackLessonCompleted({
+      level: lesson.level,
+      lesson_id: lesson.id,
+      quiz_score: score,
+      quiz_passed:
+        (bestScore(loadProgress(), lesson.id) ?? 0) >= MASTERY_PERCENT,
+    });
     setResultScore(score);
     setResultFailed(failed);
     setPhase('result');

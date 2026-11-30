@@ -10,6 +10,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { fetchLesson, fetchLessons, failedTopics } from '../lib/lessons';
+import { ApiError } from '../lib/api';
+import { trackAiUnavailable, trackChatMessage } from '../lib/analytics';
 import { sendTutorMessage, tutorErrorMessage } from '../lib/tutor';
 import { loadProgress } from '../lib/progress';
 
@@ -48,6 +50,8 @@ export function TutorChat() {
     setInput('');
     setMessages((prev) => [...prev, { role: 'user', text }]);
     setSending(true);
+    // Solo conteo: el texto del mensaje nunca se envía a GA4.
+    trackChatMessage();
     sendTutorMessage({
       level: progress.level,
       failed_topics: failedTopicsList,
@@ -57,6 +61,15 @@ export function TutorChat() {
         setMessages((prev) => [...prev, { role: 'tutor', text: reply }]);
       })
       .catch((error: unknown) => {
+        // La IA no respondió: el frontend etiqueta estos fallos como
+        // `ai_unavailable` (código o 503; ver lib/tutor.ts y lib/api.ts,
+        // que también mapean ahí el timeout y el fallo de conexión).
+        if (
+          error instanceof ApiError &&
+          (error.code === 'ai_unavailable' || error.status === 503)
+        ) {
+          trackAiUnavailable({ source: 'chat' });
+        }
         setMessages((prev) => [
           ...prev,
           { role: 'tutor', text: tutorErrorMessage(error) },

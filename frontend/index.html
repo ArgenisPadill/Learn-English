@@ -31,6 +31,24 @@
         }
       })();
     </script>
+    <!-- Google Analytics 4 (GA4): propiedad «Learn English»
+         (566311447), flujo web «Learn English web»
+         (https://learn-english-sine.web.app), medición mejorada
+         activada. ID de medición G-NYQKYLTP0Z. La app es una SPA: la
+         medición mejorada solo registra la carga inicial; los cambios
+         de vista se mandan a mano como `screen_view` desde App.tsx
+         (ver src/lib/analytics.ts). Si el script se bloquea
+         (ad-blocker, sin conexión), el wrapper no hace nada y la app
+         sigue funcionando. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NYQKYLTP0Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-NYQKYLTP0Z');
+    </script>
     <!-- Tipografías de la propuesta visual aprobada (19:11): Bricolage
          Grotesque para títulos, Public Sans para el cuerpo. Si no hay
          red, caen a las system-ui de la pila (ver src/index.css). -->

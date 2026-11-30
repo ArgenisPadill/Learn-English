@@ -10,6 +10,7 @@
 
 import { useEffect, useState } from 'react';
 import { ApiError } from '../lib/api';
+import { trackPlacementCompleted } from '../lib/analytics';
 import {
   assignLevel,
   fetchPlacement,
@@ -250,6 +251,12 @@ export function PlacementTest({ onDone }: { onDone: () => void }) {
           type="button"
           onClick={() => {
             if (isLast) {
+              // La prueba terminó: el nivel asignado se calcula con las
+              // mismas reglas que la pantalla de resultado.
+              const scores = scoreByLevel(answers, doc.questions);
+              trackPlacementCompleted(
+                assignLevel(scores, doc.scoring.threshold_percent),
+              );
               setPhase('result');
             } else {
               setIndex((i) => i + 1);

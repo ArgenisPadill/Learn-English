@@ -8,6 +8,7 @@
 
 import { useEffect, useState } from 'react';
 import { ApiError } from '../lib/api';
+import { trackPracticeCompleted } from '../lib/analytics';
 import {
   applyPracticeResult,
   fetchPractice,
@@ -99,6 +100,10 @@ export function PracticeView({
       applyPracticeResult(progress, correctIds, failedIds),
     );
     onProgressChange();
+    trackPracticeCompleted({
+      total: questions.length,
+      correct: correctIds.length,
+    });
     setResultScore(score);
     setResultFailed(failedIds);
     setPhase('result');

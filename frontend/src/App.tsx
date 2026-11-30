@@ -10,6 +10,7 @@ import { PracticeView } from './components/PracticeView';
 import { ProgressView } from './components/ProgressView';
 import { TutorChat } from './components/TutorChat';
 import { warmupBackend } from './lib/api';
+import { trackScreenView } from './lib/analytics';
 import { fetchLessons, type LessonSummary } from './lib/lessons';
 import { FIRST_LESSON_BY_LEVEL } from './lib/placement';
 import { levelPercent } from './lib/levelup';
@@ -48,6 +49,14 @@ export function App() {
   const [lessonId, setLessonId] = useState<string | null>(null);
   const [examLevel, setExamLevel] = useState<Level>('A1');
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
+
+  // Vista de pantalla manual (GA4): la app es una SPA con navegación
+  // por estado, sin react-router; la medición mejorada solo registra la
+  // carga inicial, así que cada cambio de vista manda su `screen_view`.
+  // Se dispara también en el montaje inicial (vista de arranque).
+  useEffect(() => {
+    trackScreenView(view);
+  }, [view]);
 
   useEffect(() => {
     let alive = true;

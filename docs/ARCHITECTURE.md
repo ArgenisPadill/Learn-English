@@ -71,6 +71,28 @@ Gemini API (free Flash / Flash-Lite)
 - Learning history stays in the browser. What goes to the AI is the structured summary (working level, failed topics) plus the message the user writes in the tutor chat, sent as-is; the app never asks for personal data, the chat shows a visible warning not to write it, and the backend does not log or persist request bodies (ADR §11).
 - No progress data is uploaded to GitHub or to any server as personal data.
 
+## Analytics (GA4)
+
+- Propiedad «Learn English» (566311447), flujo web «Learn English web» (`https://learn-english-sine.web.app`), medición mejorada activada. ID de medición `G-NYQKYLTP0Z`.
+- Etiqueta `gtag.js` en `frontend/index.html` (script async de `googletagmanager.com` + `gtag('config', 'G-NYQKYLTP0Z')`).
+- La app es una SPA con navegación por estado (sin react-router): la medición mejorada solo registra la carga inicial, así que `App.tsx` manda un `screen_view` (`screen_name` = vista: `home`, `placement`, `lessons`, `lesson`, `progress`, `tutor`, `levelup`, `level-complete`, `dictionary`, `practice`) cada vez que cambia la vista.
+- Wrapper tipado en `frontend/src/lib/analytics.ts`. **Regla dura:** si `window.gtag` no existe (ad-blocker, sin conexión, script bloqueado), el wrapper no hace nada y nunca rompe la app (cada llamada va en `try/catch` y comprueba `typeof window.gtag === 'function'`).
+- Eventos (nombres exactos, `snake_case`):
+
+  | Evento | Parámetros | Dónde se engancha |
+  |---|---|---|
+  | `placement_completed` | `level` (A1–B2) | `PlacementTest.tsx`, al pulsar «Ver mi resultado» |
+  | `lesson_started` | `level`, `lesson_id` | `LessonView.tsx`, al cargar una lección fija (`loadById`) o generada (`openGenerated`) |
+  | `lesson_completed` | `level`, `lesson_id`, `quiz_score`, `quiz_passed` | `LessonView.tsx` (`finishQuiz`); `quiz_passed` = mejor puntaje de la lección ≥80% |
+  | `level_up_exam` | `level`, `result` (`passed`/`failed`) | `LevelUpExamView.tsx` (`submit`) |
+  | `dictionary_search` | `term` (tal como se escribió) | `DictionaryView.tsx` (`load`), una vez por búsqueda ejecutada (debounce 300 ms); la carga inicial sin término no se registra |
+  | `practice_completed` | `total`, `correct` | `PracticeView.tsx` (`finish`) |
+  | `chat_message` | — (solo conteo) | `TutorChat.tsx` (`send`), un evento por mensaje enviado |
+  | `ai_unavailable` | `source: "chat"` | `TutorChat.tsx`, cuando el fallo del chat es `ai_unavailable` o 503 |
+
+- **Privacidad:** nunca se envía texto de mensajes, datos personales ni identificadores de usuario. Solo contadores y etiquetas del contenido (nivel, id de lección, puntaje). La única excepción es `dictionary_search`, que manda el término buscado tal como se escribió, por decisión expresa de Argenis (es contenido de aprendizaje, no un dato personal).
+- Decisión registrada en el ADR §14 (30 nov 2026, orden de Argenis). **Pendiente:** no existe aún un RF nuevo de analítica (los requerimientos son de Geek).
+
 ## Security rules
 
 - API keys go in `.env`, never in the repo. `.gitignore` blocks `.env` and all secret files.

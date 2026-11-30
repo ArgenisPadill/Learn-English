@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { fetchDictionary, type DictionaryWord } from '../lib/dictionary';
 import { fetchLessons } from '../lib/lessons';
 import { ApiError } from '../lib/api';
+import { trackDictionarySearch } from '../lib/analytics';
 import { speak } from '../lib/speech';
 
 // La búsqueda consulta la API con el `q` actual, con un pequeño retraso
@@ -54,6 +55,10 @@ export function DictionaryView({
   const load = (q: string) => {
     const id = ++requestId.current;
     setErrorMessage('');
+    // Una búsqueda ejecutada (con debounce, no por tecla): se manda el
+    // término tal como se escribió. La carga inicial (q === '') no es
+    // una búsqueda y no se registra.
+    if (q !== '') trackDictionarySearch(q);
     fetchDictionary(q === '' ? undefined : q)
       .then((list) => {
         if (id !== requestId.current) return;
