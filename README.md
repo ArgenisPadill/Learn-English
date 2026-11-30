@@ -4,10 +4,12 @@ Learn English the adaptive way: a free, personal English-learning site for Spani
 
 No sign-up. No personal data. Your progress stays in your browser.
 
+**Live:** [https://learn-english-sine.web.app](https://learn-english-sine.web.app) (frontend on Firebase Hosting, backend on Railway) — published 30 November 2026. **Repo:** public since 30 November 2026; license to be decided.
+
 ## What it is
 
 - **Placement test** (A1–B2, CEFR) that sets your starting level. After the test the app asks whether to start at the level you got or from the beginning; if you choose your level, the content is generated for that level (each level has 1 predetermined entry lesson: A1's is "The alphabet and its sounds").
-- **Level 1 with 5 real lessons**: alphabet and sounds, introducing yourself, greetings, numbers, days, work, basic phrases. Each lesson has vocabulary, phrases, grammar with examples, audio, and 5 questions.
+- **Level A1 with 5 real lessons**: alphabet and sounds, introducing yourself, greetings, numbers, days, work, basic phrases. Each lesson has vocabulary, phrases, grammar with examples, audio, and 5 questions.
 - **Tutor IA (Sine)**: a chat tutor that answers in English and explains grammar in Spanish when needed, with the failed topics as context. The chat shows a visible warning not to write personal data; the app never asks for any.
 - **Dictionary**: searchable English–Spanish, with audio (20 words in the prototype).
 - **Quick practice**: 10 questions from lessons you have already seen.
