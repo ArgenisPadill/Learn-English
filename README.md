@@ -22,7 +22,7 @@ No sign-up. No personal data. Your progress stays in your browser.
 | Backend | Rust + Axum + Tokio, REST API |
 | Database | MongoDB Atlas, free M0 (512 MB) |
 | AI | Gemini API, free tier — default model `gemini-3.5-flash-lite`, fallback `gemini-3.8-flash` (Interactions API), 80% of the verified free limits (ADR §8) |
-| Hosting | Cloudflare Pages (frontend), free cloud tier (backend) |
+| Hosting | Firebase Hosting (frontend, https://learn-english-sine.web.app), Railway (backend, https://learn-english-backend-production.up.railway.app) — live since 30 Nov 2026 |
 | Cost | $0 |
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full architecture.
