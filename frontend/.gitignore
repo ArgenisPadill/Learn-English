@@ -1,0 +1,14 @@
+# Dependencias y build
+node_modules/
+dist/
+dist-ssr/
+*.local
+tsconfig.tsbuildinfo
+
+# Entorno local (nunca en el repo: RNF-02).
+# `.env.example` SÍ se versiona: es la plantilla sin secretos.
+.env
+!.env.example
+
+# Sistema
+.DS_Store

@@ -1,0 +1,28 @@
+# render.yaml — Learn English, Fase 1 (D4, despliegue)
+# Blueprint de Render para el backend (Rust + Axum). Plan gratis, sin tarjeta.
+# El despliegue se hace en D4 sincronizando este Blueprint desde el dashboard
+# de Render (o con el hook de despliegue, scripts/deploy.sh). Orden: backend
+# antes que frontend (C21). Sin keep-alive en la Fase 1 (ADR §4).
+#
+# Las variables de entorno con secretos (MONGODB_URI, GEMINI_API_KEY) se fijan
+# EN EL DASHBOARD de Render, nunca en este archivo ni en el repo (RNF-02).
+# `sync: false` significa: Render no las lee de aquí; solo existen en el dashboard.
+#
+# Nombre del binario: lo confirma Backend al entregar el esqueleto (paso 1).
+# Si cambia, actualizar `startCommand` aquí y en docs/runbook-despliegue.md.
+
+services:
+  - type: web
+    name: learn-english-backend
+    env: rust
+    plan: free
+    buildCommand: cargo build --release
+    startCommand: ./target/release/learn-english-backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RUST_LOG
+        value: info

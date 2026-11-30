@@ -21,3 +21,15 @@ Thumbs.db
 # Local data
 *.sqlite
 *.db
+backups/  # respaldos del seed: nunca van al repo
+
+# DevOps — arranque local y despliegue (D3, paso 1)
+.env.local
+frontend/.env.local
+backend/.env.local
+.wrangler/
+.dev.vars
+.dev.vars.*
+coverage/
+*.tsbuildinfo
+.cache/

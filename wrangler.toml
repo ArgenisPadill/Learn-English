@@ -1,0 +1,10 @@
+# wrangler.toml — Learn English, Fase 1 (D4, despliegue)
+# Configuración de Cloudflare Pages para el frontend (TypeScript + React + Vite).
+# El despliegue se hace en D4 (scripts/deploy.sh). VITE_API_URL se fija en el
+# momento del build con la URL pública del backend en Render (ADR §5, C12):
+# en el dashboard de Pages como variable de entorno, o por scripts/deploy.sh.
+# Nombre del proyecto: propuesto `learn-english`; se confirma al crearlo en D4
+# y se anota en el ADR y en el README (ADR §12).
+
+name = "learn-english"
+pages_build_output_dir = "frontend/dist"

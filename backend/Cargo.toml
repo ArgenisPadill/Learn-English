@@ -1,0 +1,25 @@
+[package]
+name = "learn-english-backend"
+version = "0.1.0"
+edition = "2021"
+description = "Backend Rust + Axum de Learn English (Fase 1). API REST; el progreso vive en localStorage y no hay endpoint de progreso (ADR §5)."
+# Sin `license`: la licencia del repo está "To be decided" (Argenis no la ha decidido); se añade cuando él decida (corrección B-1, revisión del Tech Lead, paso 1).
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tower-http = { version = "0.6", features = ["cors"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+mongodb = { version = "3", features = ["rustls-tls"] }
+# `TryStreamExt::try_next` para leer los cursores de MongoDB (el driver
+# 3.x ya no trae `try_next` como método inherente del cursor).
+futures = "0.3"
+# Cliente HTTP para Gemini (Interactions API, D3 paso 3, Ingeniero de IA):
+# rustls como el driver de MongoDB (sin OpenSSL del sistema); `json` para
+# enviar y recibir los cuerpos de la API. Sin `default-features` para no
+# arrastrar native-tls.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

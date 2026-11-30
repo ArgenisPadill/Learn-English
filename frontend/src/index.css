@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/*
+  Learn English — tokens de la paleta de Sine (ADR §6, propuesta visual
+  aprobada 29 nov 2026 19:11). Los valores salen del artefacto aprobado:
+  azul de ojos #1B6B7A, carbón de plumaje #0F3D47, hielo de panza #DCE9ED,
+  naranja de pico #E86A24. El tema oscuro aclara el teal y el naranja para
+  mantener contraste (mismos valores del artefacto).
+
+  Regla 60-30-10 (RF-18): 60% base (bg/surface), 30% secundario (teal y
+  teal-deep en superficies y acciones principales), 10% acento (naranja
+  y ámbar). La regla se aplica en cada pantalla; aquí solo están los
+  tokens. Si Argenis decide volver a carbón cálido + ámbar, se cambia
+  este archivo y el ADR se enmienda (ADR §12).
+*/
+
+:root,
+[data-theme="light"] {
+  --bg: #f2f6f7;
+  --surface: #ffffff;
+  --surface-2: #dce9ed;
+  --ink: #14242e;
+  --muted: #5b707a;
+  --line: #d9e4e8;
+  --teal: #1b6b7a;
+  --teal-deep: #0f3d47;
+  --teal-bright: #2490a3;
+  --orange: #e86a24;
+  --amber: #f2a71b;
+  --danger: #d64545;
+  --shadow: 0 18px 44px rgba(15, 45, 55, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: #0c1418;
+  --surface: #132127;
+  --surface-2: #1a2e36;
+  --ink: #e9f4ee;
+  --muted: #8aa5ae;
+  --line: #2a404a;
+  --teal: #3aa7ba;
+  --teal-deep: #8fd0dc;
+  --teal-bright: #3aa7ba;
+  --orange: #f07f3c;
+  --amber: #f5b83e;
+  --mint: #1c3038;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-bright: var(--teal-bright);
+  --color-orange: var(--orange);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
+
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: var(--font-display);
+    line-height: 1.08;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--orange);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Tarjeta base Bento (RF-16): superficie, borde fino, sombra suave. */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  /*
+    Glassmorphism suave (RF-16): SOLO en header, tarjetas de lección
+    y modales. Superficie translúcida con desenfoque; el resto de la
+    app es Minimalista (superficies opacas, sin ruido).
+  */
+  .glass {
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Aprende inglés con Sine: prueba de nivel, lecciones, diccionario y práctica rápida." />
+    <meta name="theme-color" content="#0f3d47" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Learn English — Aprende inglés con Sine</title>
+    <!--
+      Tema antes del primer pintado (RF-17): la preferencia guardada en
+      localStorage manda; sin preferencia guardada, manda el tema del
+      sistema. El script corre aquí para que no haya parpadeo de tema.
+      La lógica completa vive en src/theme.ts; esto es solo el arranque.
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('learn-english-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <!-- Tipografías de la propuesta visual aprobada (19:11): Bricolage
+         Grotesque para títulos, Public Sans para el cuerpo. Si no hay
+         red, caen a las system-ui de la pila (ver src/index.css). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

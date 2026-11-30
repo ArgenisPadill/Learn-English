@@ -1,0 +1,157 @@
+{
+  "context_fields": [
+    "level",
+    "failed_topics",
+    "failed_questions",
+    "failed_words",
+    "quiz_scores",
+    "completed_lessons"
+  ],
+  "fields": [
+    "level",
+    "context"
+  ],
+  "id": "lesson-generate-v1",
+  "input_template": "Level: {level}\nProgress summary (JSON): {context}\n\nGenerate the next lesson for this level, based on the progress summary: review failed topics and words, keep the difficulty one small step above what the student already masters.",
+  "kind": "generate",
+  "model_default": "gemini-3.5-flash-lite",
+  "model_fallback": "gemini-3.8-flash",
+  "response_format": {
+    "mime_type": "application/json",
+    "schema": {
+      "properties": {
+        "grammar": {
+          "properties": {
+            "example": {
+              "type": "string"
+            },
+            "explanation": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rule",
+            "explanation",
+            "example"
+          ],
+          "type": "object"
+        },
+        "level": {
+          "enum": [
+            "A2",
+            "B1",
+            "B2"
+          ],
+          "type": "string"
+        },
+        "phrases": {
+          "items": {
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "es": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en",
+              "es"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "properties": {
+              "answer": {
+                "type": "integer"
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "options": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "question": {
+                "type": "string"
+              },
+              "topic": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "topic",
+              "question",
+              "options",
+              "answer",
+              "explanation"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "topics": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vocabulary": {
+          "items": {
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "es": {
+                "type": "string"
+              },
+              "example": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en",
+              "es",
+              "example"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "title",
+        "topics",
+        "vocabulary",
+        "phrases",
+        "grammar",
+        "questions"
+      ],
+      "type": "object"
+    },
+    "type": "text"
+  },
+  "rules": [
+    "La generación solo cubre A2, B1 y B2 (ADR §10.1: las lecciones generadas son para niveles por encima de A1; A1 es contenido fijo curado).",
+    "El modelo devuelve el contenido SIN id, SIN order y SIN ids de pregunta: el que llama (endpoint o script de lotes) asigna id gen-… / final y order, y los ids de pregunta <lesson-id>-q1…q5.",
+    "El documento generado se valida contra el esquema de lección del ADR §9.1 (sin id/order) antes de usarse o guardarse; si no pasa, no se publica y no se escribe.",
+    "El backend no registra ni persiste cuerpos de petición, en especial los de /api/lessons/generate (ADR §11, B2).",
+    "La interacción se envía con store:false: Google no la guarda en el servidor (skill gemini-api).",
+    "El flujo de borradores es RF-28/CA-29/CA-30: nada generado se publica sin la revisión de Argenis; el borrador vive en drafts con status draft y kind lesson."
+  ],
+  "source": "ADR §5 (POST /api/lessons/generate), §9.1, §9.4, §10.1, §11, RF-28, RF-30, C11/C17, revisión D2 Ingeniero de IA (H2, H8). Fijado en D3 paso 3 por el Ingeniero de IA.",
+  "system_instruction": "You are the lesson author for the Learn English app. You write ONE English lesson as JSON for a Spanish-speaking student at the given CEFR level. Return only the lesson JSON object, no extra text, no markdown fences. Rules: the English must be correct for the level; Spanish translations and explanations in neutral Mexican Spanish. Exactly 10 vocabulary words (each with en, es and example), exactly 5 phrases (each with en and es), exactly 5 questions. Each question has exactly 4 options and one correct answer (its index, 0-3). Each question's topic must be one of the lesson's topics. Vocabulary, phrases and questions must teach the lesson's topics and build on the student's progress summary in the input: review what they failed, do not repeat questions they already answered correctly. Do not include an id, an order, or question ids: the app assigns them. Do not include personal data. Do not invent slang or non-standard grammar; if unsure, use the standard form.",
+  "version": 1
+}

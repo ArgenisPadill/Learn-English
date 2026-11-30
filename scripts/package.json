@@ -1,0 +1,1 @@
+{"dependencies":{"mongodb":"^6.0.0"},"description":"Seed manual de Learn English, Fase 1 (ADR §7, contrato C3/C14). Paso manual del runbook; nunca auto-seed en arranque.","name":"learn-english-seed","private":true,"scripts":{"seed":"node seed.mjs --apply","seed:dry":"node seed.mjs --dry-run","validate":"node validate.mjs"},"type":"module","version":"1.0.0"}

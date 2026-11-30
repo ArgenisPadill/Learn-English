@@ -8,14 +8,17 @@ Browser (PWA, TypeScript + React)
   │  REST API
   ▼
 Backend (Rust + Axum + Tokio)
-  │  REST endpoints: lessons, dictionary, practice, progress
+  │  REST endpoints (9 routes): health, lessons, lessons/{id}, placement,
+  │  level-up exam, dictionary, practice, AI chat, lesson generation
+  │  (no progress endpoint in Fase 1, ADR §5)
   │  Secure proxy for the Gemini API key + rate limiting
   ▼
 MongoDB Atlas (free M0, 512 MB)
-  Collections: lessons / progress / mistakes
+  Collections in use: lessons / dictionary / placement / drafts / counters
+  Reserved (created empty, not used in Fase 1): progress / mistakes
 
 Gemini API (free Flash / Flash-Lite)
-  Generates lesson / quiz / word-of-the-day drafts in a fixed JSON format.
+  Generates lesson / quiz drafts in a fixed JSON format.
   Drafts are reviewed by a human and only then published as fixed content.
 ```
 
@@ -24,44 +27,48 @@ Gemini API (free Flash / Flash-Lite)
 - TypeScript + React + Vite + Tailwind CSS.
 - Installable PWA, responsive, accessible.
 - Bento UI + soft Glassmorphism + Minimalist (see `DESIGN.md`).
-- Dark theme first (warm charcoal + amber), light theme toggle, preference saved in localStorage, respects the system preference on first visit.
+- Dark theme first (Sine palette, ADR §6), light theme toggle, preference saved in localStorage, respects the system preference on first visit.
 - Progress, level, and history live in localStorage (5–10 MB). IndexedDB if it grows.
 
 ## Backend
 
 - Rust with Axum + Tokio, official MongoDB driver.
-- REST API: lessons, dictionary, practice, progress.
+- REST API: health, lessons, placement, dictionary, practice, level-up exam, AI chat, lesson generation. No progress endpoint in Fase 1 (ADR §5).
 - The Gemini API key is proxied through the backend so it never reaches the browser. Rate limiting on AI calls.
-- Development runs locally; production runs on a free cloud tier (Fly.io / Render / Cloud Run). Free tiers sleep when idle — that is expected.
+- Exact model (ADR §8, fixed in D3 step 3): default `gemini-3.5-flash-lite`, fallback `gemini-3.8-flash`, via the Interactions API (`POST /v1beta/interactions`, header `Api-Revision: 2026-05-20`). Prompts live in `backend/prompts/`; the Gemini client in `backend/src/gemini.rs`; batch generation in `scripts/batch-generate.mjs`.
+- Development runs locally; production runs on Render (free tier, decided in ADR §4; Fly.io and Cloud Run were discarded). Free tiers sleep when idle — that is expected.
 
 ## Data
 
 - MongoDB Atlas, free M0 (512 MB), no card, always on.
-- Collections:
-  - `lessons`: curated lessons and AI-generated drafts (after review).
-  - `progress`: level, completed lessons, quiz scores (server copy; the browser copy in localStorage is the source of truth for the learner).
-  - `mistakes`: failed words and questions, for spaced review.
+- Collections in use (ADR §9):
+  - `lessons`: curated fixed lessons (8 in Fase 1: 5 of A1 + 1 entry lesson per level A2, B1, B2).
+  - `dictionary`: 20 curated words, English–Spanish.
+  - `placement`: the placement test document (20 questions, 5 per level, with `scoring`) plus the 3 level-up exam sets (`level_up_exams`).
+  - `drafts`: AI-generated drafts pending human review.
+  - `counters`: one document per model/day for the persisted rate-limit counter.
+- Collections reserved (ADR §9): `progress` and `mistakes` are created empty in Atlas but are **not used in Fase 1** — progress lives only in localStorage (RF-14). The app reads lessons from the database; it never writes user progress to it.
 - Lesson documents are JSON: vocabulary, phrases, grammar with example, audio reference, 5 questions.
 
 ## Adaptive cycle
 
-1. Placement test → level (A1–B2, CEFR).
-2. Lesson generated for that level.
+1. Placement test → level (A1–B2, CEFR). After the test the app asks whether to start at the level obtained or from the beginning ("level 0" = start from zero, before Level 1); choosing the obtained level makes the content follow that level.
+2. Lesson for that level: in A1 the fixed lessons L1–L5 in order; above A1 the predetermined entry lesson of the level, then lessons the AI prepares from the user's progress (see step 4 and ADR §10.1).
 3. Quiz → results saved.
 4. The AI reads the history (what failed, what is mastered) and generates the next lesson slightly harder, with review of what failed.
-5. Level up at 80% or more in 2 quizzes in a row.
-6. Generation happens in batches and is cached locally — not one API call per word. Free-tier limits (Flash ~20/day, Flash-Lite ~500/day) are respected by design.
+5. Level up (RF-08/CA-08, ADR §10): progress is measured as a percentage of the level — a lesson counts as mastered when its best quiz score is ≥80%, and 100% means at least 5 mastered lessons. At 100% the optional "level up" button is enabled; the level-up exam (5 fixed questions of the current level, ≥80% to pass) is the only way to change level — fail and you can retry 24 hours later.
+6. Generation happens in batches and is cached locally — not one API call per word. Free-tier limits verified in AI Studio on 29 November 2026 (ADR §8): Flash 20/day, 5/min; Flash-Lite 3.x 500/day, 15/min. The backend enforces 80% of each verified limit (Flash 16/day, 4/min; Flash-Lite 3.x 400/day, 12/min).
 
 ## Content model (hybrid)
 
 - **Fixed base**: verified lessons in JSON files. Fast, free, no API call per visit.
-- **AI drafts**: Gemini generates a draft lesson / quiz / word of the day in a fixed format (vocabulary, phrases, grammar, examples, questions).
+- **AI drafts**: Gemini generates a draft lesson / quiz in a fixed format (vocabulary, phrases, grammar, examples, questions).
 - **Human review**: nothing generated is published alone. Every draft is reviewed, corrected if wrong, and only then published as fixed content. AI can invent slang or explain grammar badly — review is the safeguard.
 
 ## Privacy
 
 - No accounts, no names, no emails, no personal data of any kind.
-- Learning history stays in the browser. Only a summary (level, failed topics) is sent to the AI.
+- Learning history stays in the browser. What goes to the AI is the structured summary (working level, failed topics) plus the message the user writes in the tutor chat, sent as-is; the app never asks for personal data, the chat shows a visible warning not to write it, and the backend does not log or persist request bodies (ADR §11).
 - No progress data is uploaded to GitHub or to any server as personal data.
 
 ## Security rules
